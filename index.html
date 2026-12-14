@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Таблиця множення</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        #result {
+            margin-top: 15px;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Генератор таблиці множення</h2>
+    <label for="numInput">Введіть число:</label>
+    <input type="number" id="numInput" value="7">
+    <button onclick="generateTable()">Згенерувати</button>
+
+    <!-- Сюди буде виводитися результат -->
+    <div id="result"></div>
+
+    <script>
+        function generateTable() {
+            // Отримуємо значення з input-поля
+            let number = Number(document.getElementById("numInput").value);
+            let resultDiv = document.getElementById("result");
+            
+            // Очищуємо попередній результат
+            resultDiv.innerHTML = "";
+
+            if (isNaN(number) || number === "") {
+                resultDiv.innerHTML = "Будь ласка, введіть коректне число!";
+                return;
+            }
+
+            let htmlContent = `<h3>Таблиця множення для числа ${number}:</h3><ul>`;
+            
+            // Генеруємо список від 1 до 10
+            for (let i = 1; i <= 10; i++) {
+                htmlContent += `<li>${number} x ${i} = ${number * i}</li>`;
+            }
+            
+            htmlContent += `</ul>`;
+            
+            // Виводимо згенерований HTML на сторінку
+            resultDiv.innerHTML = htmlContent;
+        }
+    </script>
+
+</body>
+</html>
